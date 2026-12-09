@@ -1,0 +1,349 @@
+{
+  "projet": "AE_utils",
+  "but": "Avoir sous la main, dans le navigateur et dans After Effects, les expressions qui reviennent tout le temps.",
+  "cibles": [
+    {
+      "id": "panneau",
+      "texte": "le panneau s'ouvre dans AE et applique une expression sur la propriété choisie",
+      "niveau": "N2",
+      "decide": "toi"
+    }
+  ],
+  "jalons": [
+    {
+      "niveau": "N0",
+      "horizon": "2026-12-09",
+      "decide": "proposé",
+      "ouvert": true
+    },
+    {
+      "niveau": "N1",
+      "horizon": "2026-12-16",
+      "decide": "proposé",
+      "ouvert": true
+    }
+  ],
+  "criteres": [],
+  "exceptions": [],
+  "todo": [
+    {
+      "id": "auto-git",
+      "texte": "N0 · dépôt git propre (rien en attente de commit)",
+      "pour": "git",
+      "preuve": "8 fichier(s) non commité(s)",
+      "fait": false,
+      "auto": true
+    },
+    {
+      "id": "auto-github",
+      "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
+      "pour": "github",
+      "preuve": "1 commit(s) non poussé(s)",
+      "fait": false,
+      "auto": true
+    },
+    {
+      "id": "auto-mobile",
+      "texte": "N1 · aucune page plus large que 375 px",
+      "pour": "mobile",
+      "preuve": "trop large : index.html (429 px)",
+      "fait": true,
+      "auto": true,
+      "fait_le": "2026-12-09T21:26:12.453Z"
+    },
+    {
+      "id": "auto-navigation",
+      "texte": "N1 · one can always go back: a visible way back on every page, Back returns to the page left",
+      "pour": "navigation",
+      "preuve": "no visible way back: index.html",
+      "fait": true,
+      "auto": true,
+      "fait_le": "2026-12-09T21:26:12.453Z"
+    },
+    {
+      "id": "auto-licence",
+      "texte": "N1 · licence déclarée (fichier LICENSE)",
+      "pour": "licence",
+      "preuve": "LICENSE absent",
+      "fait": true,
+      "auto": true,
+      "fait_le": "2026-12-09T21:26:12.453Z"
+    },
+    {
+      "id": "auto-changelog",
+      "texte": "N1 · journal des versions (CHANGELOG.md)",
+      "pour": "changelog",
+      "preuve": "CHANGELOG.md absent",
+      "fait": true,
+      "auto": true,
+      "fait_le": "2026-12-09T21:26:12.453Z"
+    },
+    {
+      "id": "auto-meta",
+      "texte": "N2 · lang, title, description, viewport, favicon, og:image sur chaque page",
+      "pour": "meta",
+      "preuve": "1/1 page(s) incomplète(s) — index.html : description, og:image",
+      "fait": false,
+      "auto": true
+    },
+    {
+      "id": "auto-robots",
+      "texte": "N2 · SEO technique : robots.txt et sitemap.xml",
+      "pour": "robots",
+      "preuve": "robots.txt, sitemap.xml absent(s)",
+      "fait": false,
+      "auto": true
+    },
+    {
+      "id": "auto-page404",
+      "texte": "N2 · page d’erreur 404 soignée (404.html)",
+      "pour": "page404",
+      "preuve": "404.html absent",
+      "fait": false,
+      "auto": true
+    },
+    {
+      "id": "auto-donnees-structurees",
+      "texte": "N2 · données structurées schema.org (JSON-LD) sur l’accueil",
+      "pour": "donnees-structurees",
+      "preuve": "pas de JSON-LD dans index.html",
+      "fait": false,
+      "auto": true
+    },
+    {
+      "id": "auto-a11y",
+      "texte": "N2 · axe-core : 0 violation serious ou critical",
+      "pour": "a11y",
+      "preuve": "2 violation(s), ex. index.html : color-contrast ×78, index.html : label-content-name-mismatch ×1",
+      "fait": false,
+      "auto": true
+    }
+  ],
+  "etat": {
+    "date": "2026-12-09T21:27:09.708Z",
+    "niveau": "N1",
+    "prochain": "N2",
+    "bloque": [
+      "meta",
+      "robots",
+      "page404",
+      "donnees-structurees",
+      "a11y",
+      "mentions",
+      "en-ligne"
+    ],
+    "humain": {},
+    "criteres": {
+      "git": {
+        "ok": false,
+        "preuve": "8 fichier(s) non commité(s)",
+        "niveau": "N0",
+        "texte": "dépôt git propre (rien en attente de commit)",
+        "type": "avert"
+      },
+      "github": {
+        "ok": false,
+        "preuve": "1 commit(s) non poussé(s)",
+        "niveau": "N0",
+        "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
+        "type": "avert"
+      },
+      "readme": {
+        "ok": true,
+        "preuve": "658 caractères",
+        "niveau": "N0",
+        "texte": "README : ce que c'est, comment le lancer (≥ 300 caractères)",
+        "type": "auto"
+      },
+      "conforme": {
+        "ok": true,
+        "preuve": "2 vérifications",
+        "niveau": "N0",
+        "texte": "respecte le contrat de déploiement (tools/conforme.mjs)",
+        "type": "auto"
+      },
+      "liens": {
+        "ok": true,
+        "preuve": "3 références",
+        "niveau": "N1",
+        "texte": "tout ce qui est cité existe (tools/liens.mjs)",
+        "type": "auto"
+      },
+      "console": {
+        "ok": true,
+        "preuve": "1 page(s) sans erreur",
+        "niveau": "N1",
+        "texte": "chaque page s'ouvre sans erreur JS ni ressource en erreur",
+        "type": "auto"
+      },
+      "mobile": {
+        "ok": true,
+        "preuve": "1 page(s) à 375 px",
+        "niveau": "N1",
+        "texte": "aucune page plus large que 375 px",
+        "type": "auto"
+      },
+      "navigation": {
+        "ok": true,
+        "preuve": "1 page(s): a way back, Back faithful",
+        "niveau": "N1",
+        "texte": "one can always go back: a visible way back on every page, Back returns to the page left",
+        "type": "auto"
+      },
+      "remplissage": {
+        "ok": true,
+        "preuve": "1 page(s)",
+        "niveau": "N1",
+        "texte": "pas de texte provisoire visible (lorem, TODO, à compléter)",
+        "type": "auto"
+      },
+      "licence": {
+        "ok": true,
+        "preuve": "LICENSE",
+        "niveau": "N1",
+        "texte": "licence déclarée (fichier LICENSE)",
+        "type": "auto"
+      },
+      "changelog": {
+        "ok": true,
+        "preuve": "CHANGELOG.md",
+        "niveau": "N1",
+        "texte": "journal des versions (CHANGELOG.md)",
+        "type": "auto"
+      },
+      "meta": {
+        "ok": false,
+        "preuve": "1/1 page(s) incomplète(s) — index.html : description, og:image",
+        "niveau": "N2",
+        "texte": "lang, title, description, viewport, favicon, og:image sur chaque page",
+        "type": "auto"
+      },
+      "robots": {
+        "ok": false,
+        "preuve": "robots.txt, sitemap.xml absent(s)",
+        "niveau": "N2",
+        "texte": "SEO technique : robots.txt et sitemap.xml",
+        "type": "auto"
+      },
+      "page404": {
+        "ok": false,
+        "preuve": "404.html absent",
+        "niveau": "N2",
+        "texte": "page d’erreur 404 soignée (404.html)",
+        "type": "auto"
+      },
+      "donnees-structurees": {
+        "ok": false,
+        "preuve": "pas de JSON-LD dans index.html",
+        "niveau": "N2",
+        "texte": "données structurées schema.org (JSON-LD) sur l’accueil",
+        "type": "auto"
+      },
+      "lighthouse": {
+        "ok": true,
+        "preuve": "mobile : perf 91 (médiane de 91/90/91), bonnes pratiques 100, SEO 90",
+        "niveau": "N2",
+        "texte": "Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
+        "type": "auto"
+      },
+      "a11y": {
+        "ok": false,
+        "preuve": "2 violation(s), ex. index.html : color-contrast ×78, index.html : label-content-name-mismatch ×1",
+        "niveau": "N2",
+        "texte": "axe-core : 0 violation serious ou critical",
+        "type": "auto"
+      },
+      "mentions": {
+        "ok": null,
+        "preuve": "à valider par toi",
+        "niveau": "N2",
+        "texte": "mentions légales et contact",
+        "type": "humain"
+      },
+      "en-ligne": {
+        "ok": null,
+        "preuve": "pas encore d'adresse publique",
+        "niveau": "N2",
+        "texte": "accessible à son adresse publique (HTTP 200)",
+        "type": "auto"
+      },
+      "e2e": {
+        "ok": null,
+        "preuve": "scenario to write (\"test\" field in milestones.json)",
+        "niveau": "N3",
+        "texte": "le parcours critique passe de bout en bout",
+        "type": "auto"
+      },
+      "audience": {
+        "ok": false,
+        "preuve": "aucun chargeur Umami ou Plausible",
+        "niveau": "N3",
+        "texte": "mesure d'audience respectueuse branchée (Umami/Plausible, Do Not Track)",
+        "type": "auto"
+      },
+      "surveillance": {
+        "ok": false,
+        "preuve": "docs/OPERATIONS.md sans section surveillance",
+        "niveau": "N3",
+        "texte": "on est prévenu si le site tombe (sonde décrite, /health pour un serveur)",
+        "type": "auto"
+      },
+      "securite": {
+        "ok": null,
+        "preuve": "aucune location nginx pour le projet",
+        "niveau": "N3",
+        "texte": "CSP sans unsafe-inline, HSTS, nosniff, Referrer-Policy ; npm audit 0 haute",
+        "type": "auto"
+      },
+      "rgpd": {
+        "ok": false,
+        "preuve": "docs/RGPD.md absent · traqueur tiers : index.html (fonts.googleapis.com)",
+        "niveau": "N3",
+        "texte": "RGPD : données listées, effacement, 0 traqueur tiers, formulaires liés à la confidentialité",
+        "type": "auto"
+      },
+      "sauvegarde": {
+        "ok": true,
+        "preuve": "aucune donnée hors git",
+        "niveau": "N3",
+        "texte": "données hors git : script de sauvegarde, restauration décrite",
+        "type": "auto"
+      },
+      "tests": {
+        "ok": true,
+        "preuve": "npm test : vert — # duration_ms 165.786",
+        "niveau": "N3",
+        "texte": "la suite de tests du projet passe",
+        "type": "auto"
+      },
+      "ci": {
+        "ok": false,
+        "preuve": "aucun workflow qui lance les tests à chaque push",
+        "niveau": "N3",
+        "texte": "GitHub Actions lance les tests à chaque push, dernier passage vert",
+        "type": "auto"
+      },
+      "perf-budget": {
+        "ok": false,
+        "preuve": "mobile : perf 91 (médiane de 91/90/91), accessibilité 94",
+        "niveau": "N3",
+        "texte": "Lighthouse mobile : perf ≥ 90, accessibilité ≥ 95",
+        "type": "auto"
+      },
+      "i18n": {
+        "ok": false,
+        "preuve": "i18n/fr.json ou i18n/en.json absent",
+        "niveau": "N3",
+        "texte": "textes visiteur en français et en anglais (mêmes clés)",
+        "type": "auto"
+      },
+      "release": {
+        "ok": false,
+        "preuve": "aucune étiquette semver vX.Y.Z",
+        "niveau": "N3",
+        "texte": "dernière étiquette vX.Y.Z décrite dans CHANGELOG.md",
+        "type": "auto"
+      }
+    }
+  }
+}
