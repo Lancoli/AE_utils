@@ -1,0 +1,311 @@
+[
+  {
+    "id": "vine-loop",
+    "title": "Vine loop",
+    "tag": "boucle",
+    "props": ["Position", "Rotation", "Opacité", "Échelle", "Tout"],
+    "desc": "Joue les clés A→B puis rebobine B→A en boucle infinie. Lit automatiquement toutes les clés de la propriété.",
+    "how": [
+      "Dans la timeline, <b>pose au moins 2 clés</b> sur la propriété que tu veux boucler (ex. Position).",
+      "<b>Alt + clic</b> sur le chronomètre de la propriété pour ouvrir l'éditeur d'expressions.",
+      "<b>Colle l'expression</b> et clique ailleurs. La boucle démarre automatiquement dès la lecture.",
+      "Pour ajuster la vitesse du rebobinage, tu peux multiplier <code>dur</code> par un facteur dans la phase retour."
+    ],
+    "code": "(function(){\n  var k = thisProperty.numKeys;\n  if (k < 2) return value;\n\n  var t0 = thisProperty.key(1).time;\n  var t1 = thisProperty.key(k).time;\n  var dur = t1 - t0;\n  var cycle = dur * 2;\n\n  var t = (time - t0) % cycle;\n  if (t < 0) t += cycle;\n\n  var playTime;\n  if (t <= dur) {\n    playTime = t0 + t;\n  } else {\n    playTime = t1 - (t - dur);\n  }\n\n  return thisProperty.valueAtTime(playTime);\n})();"
+  },
+  {
+    "id": "loop-out-cycle",
+    "title": "Loop out (cycle)",
+    "tag": "boucle",
+    "props": ["Position", "Rotation", "Opacité", "Échelle", "Tout"],
+    "desc": "Boucle classique après la dernière clé. La séquence repart depuis le début indéfiniment.",
+    "how": [
+      "Pose tes clés normalement sur la propriété.",
+      "<b>Alt + clic</b> sur le chronomètre de la propriété pour ouvrir l'éditeur d'expressions.",
+      "Colle <code>loopOut(\"cycle\")</code>. La séquence boucle à partir de la dernière clé.",
+      "Fonctionne sur n'importe quelle propriété animée : position, rotation, opacité, etc."
+    ],
+    "code": "loopOut(\"cycle\");"
+  },
+  {
+    "id": "loop-pingpong",
+    "title": "Loop ping-pong",
+    "tag": "boucle",
+    "props": ["Position", "Rotation", "Opacité", "Échelle", "Tout"],
+    "desc": "Boucle aller-retour native AE. Alternative légère au Vine loop, sans code custom.",
+    "how": [
+      "Pose tes clés sur la propriété (début et fin du mouvement).",
+      "<b>Alt + clic</b> sur le chronomètre pour ouvrir l'éditeur d'expressions.",
+      "Colle <code>loopOut(\"pingpong\")</code>. AE joue les clés en aller-retour automatiquement.",
+      "Différence avec le Vine loop : ici le retour suit exactement la même courbe d'animation (easing inclus)."
+    ],
+    "code": "loopOut(\"pingpong\");"
+  },
+  {
+    "id": "loop-in-out",
+    "title": "Loop in + out",
+    "tag": "boucle",
+    "props": ["Position", "Rotation", "Opacité", "Tout"],
+    "desc": "Boucle dans les deux directions — avant la première clé ET après la dernière.",
+    "how": [
+      "Pose tes clés sur la propriété.",
+      "<b>Alt + clic</b> sur le chronomètre pour ouvrir l'éditeur d'expressions.",
+      "Colle les deux lignes. <code>loopIn</code> gère le début du calque, <code>loopOut</code> gère la fin.",
+      "Utile si ton calque démarre au milieu de la comp et que tu veux que la boucle soit active dès le départ."
+    ],
+    "code": "loopIn(\"cycle\");\nloopOut(\"cycle\");"
+  },
+  {
+    "id": "wiggle",
+    "title": "Wiggle",
+    "tag": "wiggle",
+    "props": ["Position", "Rotation", "Opacité"],
+    "desc": "Tremblement aléatoire continu. Contrôle la fréquence (oscillations/sec) et l'amplitude en px ou degrés.",
+    "how": [
+      "<b>Pas besoin de clés</b> — le wiggle fonctionne sans animation préalable.",
+      "<b>Alt + clic</b> sur le chronomètre de la propriété (ex. Position) pour ouvrir l'éditeur.",
+      "Colle l'expression. Ajuste <code>freq</code> (vitesse) et <code>amp</code> (intensité) selon ton besoin.",
+      "Sur une propriété <b>2D comme Position</b>, le wiggle agite les deux axes. Sur Rotation, il oscille en degrés."
+    ],
+    "code": "var freq = 2;   // oscillations par seconde\nvar amp  = 20;  // amplitude en px ou degrés\nwiggle(freq, amp);"
+  },
+  {
+    "id": "wiggle-seed-fixe",
+    "title": "Wiggle seed fixe",
+    "tag": "wiggle",
+    "props": ["Position", "Rotation"],
+    "desc": "Wiggle reproductible avec un seed unique par calque. Chaque instance a un mouvement différent mais stable.",
+    "how": [
+      "<b>Duplique ton calque</b> plusieurs fois — chaque copie aura automatiquement un <code>index</code> différent.",
+      "<b>Alt + clic</b> sur le chronomètre et colle l'expression sur chaque calque (ou via un calque master).",
+      "Le <code>seedRandom(index, true)</code> garantit que chaque calque a un mouvement unique mais <b>toujours identique</b> à chaque render.",
+      "Remplace <code>index</code> par un nombre fixe si tu veux forcer un mouvement spécifique sur un calque."
+    ],
+    "code": "var freq = 2;\nvar amp  = 15;\nvar seed = index; // unique par calque\nseedRandom(seed, true);\nwiggle(freq, amp);"
+  },
+  {
+    "id": "oscillation-sinusoidale",
+    "title": "Oscillation sinusoïdale",
+    "tag": "mouvement",
+    "props": ["Position", "Rotation", "Opacité"],
+    "desc": "Mouvement fluide et régulier basé sur un sinus. Contrôle précis de la vitesse, l'amplitude et la phase.",
+    "how": [
+      "<b>Pas besoin de clés.</b> Le sinus génère la valeur en continu à partir du temps.",
+      "<b>Alt + clic</b> sur la propriété cible et colle l'expression.",
+      "Pour <b>Position 2D</b>, remplace la dernière ligne par <code>[value[0], value[1] + val]</code>.",
+      "Pour décaler plusieurs calques, change <code>phase</code> sur chacun — ex. <code>index * Math.PI / 2</code>."
+    ],
+    "code": "var freq  = 1;   // cycles par seconde\nvar amp   = 50;  // amplitude\nvar phase = 0;   // décalage en radians\n\nvar val = Math.sin(time * freq * Math.PI * 2 + phase) * amp;\n\n// Position 2D : [value[0], value[1] + val]\n// Rotation    : value + val\nvalue + val;"
+  },
+  {
+    "id": "inertie-elastique",
+    "title": "Inertie / élastique",
+    "tag": "mouvement",
+    "props": ["Position", "Échelle", "Rotation"],
+    "desc": "Rebond élastique après le dernier mouvement. Simule une inertie physique réaliste sur toute propriété animée.",
+    "how": [
+      "<b>Anime ta propriété normalement</b> avec des clés (ex. un calque qui se déplace de A à B).",
+      "<b>Alt + clic</b> sur le chronomètre et colle l'expression — elle s'applique par-dessus tes clés.",
+      "Ajuste <code>amp</code> (intensité du rebond), <code>freq</code> (vitesse d'oscillation) et <code>decay</code> (rapidité d'amortissement).",
+      "Si le rebond est trop fort, <b>diminue</b> <code>amp</code>. Trop rapide ? <b>Diminue</b> <code>freq</code>. Trop long ? <b>Augmente</b> <code>decay</code>."
+    ],
+    "code": "var amp   = 0.06;  // amplitude du rebond\nvar freq  = 2.5;   // fréquence\nvar decay = 4.0;   // amortissement\n\nvar n = 0;\nif (numKeys > 1) {\n  n = nearestKey(time).index;\n  if (key(n).time > time) n--;\n}\nif (n === 0) { value; }\nelse {\n  var t = time - key(n).time;\n  var v = velocityAtTime(key(n).time - thisComp.frameDuration / 10);\n  var val = value + v * amp * Math.sin(freq * t * Math.PI * 2) / Math.exp(decay * t);\n  val;\n}"
+  },
+  {
+    "id": "compteur-anime",
+    "title": "Compteur animé",
+    "tag": "utilitaire",
+    "props": ["Source Text"],
+    "desc": "Affiche un nombre qui monte entre deux clés. Pose des clés sur Source Text, le compteur s'anime automatiquement.",
+    "how": [
+      "Crée un calque texte. Dans la timeline, <b>expose la propriété Source Text</b> (touche U après avoir sélectionné le calque).",
+      "Pose <b>2 clés</b> sur Source Text (peu importe la valeur écrite, elles servent juste de marqueurs de temps).",
+      "<b>Alt + clic</b> sur Source Text pour ouvrir l'éditeur et colle l'expression.",
+      "Change <code>startVal</code> et <code>endVal</code> pour définir les bornes du compteur. <code>decimals</code> contrôle les décimales affichées."
+    ],
+    "code": "var startVal = 0;\nvar endVal   = 100;\nvar decimals = 0;   // chiffres après la virgule\n\nvar t0 = thisProperty.key(1).time;\nvar t1 = thisProperty.key(thisProperty.numKeys).time;\nvar p  = Math.max(0, Math.min(1, (time - t0) / (t1 - t0)));\n\nvar current = startVal + (endVal - startVal) * p;\ncurrent.toFixed(decimals);"
+  },
+  {
+    "id": "lien-calque",
+    "title": "Lien vers un autre calque",
+    "tag": "utilitaire",
+    "props": ["Position", "Rotation", "Opacité", "Tout"],
+    "desc": "Récupère la valeur d'une propriété d'un autre calque. Liaison directe sans parenting.",
+    "how": [
+      "Note exactement le <b>nom du calque source</b> tel qu'il apparaît dans la timeline.",
+      "<b>Alt + clic</b> sur la propriété du calque cible et colle l'expression.",
+      "Remplace <code>\"NOM_DU_CALQUE\"</code> par le nom exact, et <code>transform.position</code> par la propriété voulue.",
+      "Exemples de propriétés : <code>transform.rotation</code>, <code>transform.opacity</code>, <code>transform.scale</code>."
+    ],
+    "code": "var src = thisComp.layer(\"NOM_DU_CALQUE\");\nsrc.transform.position; // remplace par la propriété voulue"
+  },
+  {
+    "id": "temps-courant",
+    "title": "Temps courant",
+    "tag": "temps",
+    "props": ["Tout"],
+    "desc": "Retourne le temps en secondes, en frames ou formaté mm:ss. Utile pour piloter des animations procédurales.",
+    "how": [
+      "<b>Alt + clic</b> sur n'importe quelle propriété numérique ou Source Text.",
+      "Utilise <code>time</code> seul pour des calculs en secondes — c'est la variable de temps globale d'AE.",
+      "Pour un <b>affichage visuel</b> du timecode, colle le bloc formaté mm:ss sur un calque texte.",
+      "Combine avec d'autres expressions : par exemple <code>Math.sin(time)</code> oscille naturellement à 1 cycle/seconde."
+    ],
+    "code": "// Temps en secondes\ntime;\n\n// Temps en frames\ntimeToFrames(time);\n\n// Formaté mm:ss\nvar s = Math.floor(time);\nvar m = Math.floor(s / 60);\nm + \":\" + (\"0\" + (s % 60)).slice(-2);"
+  },
+  {
+    "id": "random-fixe",
+    "title": "Random fixe par calque",
+    "tag": "utilitaire",
+    "props": ["Position", "Rotation", "Opacité", "Tout"],
+    "desc": "Valeur aléatoire unique par calque, fixe dans le temps. Idéal pour décaler des instances sans animer.",
+    "how": [
+      "<b>Duplique ton calque</b> autant de fois que nécessaire — chaque copie a un <code>index</code> automatique.",
+      "<b>Alt + clic</b> sur la propriété cible (ex. Rotation) sur <b>tous les calques</b> et colle l'expression.",
+      "Chaque calque reçoit une valeur différente entre <code>minVal</code> et <code>maxVal</code>, stable au rendu.",
+      "Le <code>true</code> dans <code>seedRandom(index, true)</code> est crucial — sans lui, la valeur change à chaque frame."
+    ],
+    "code": "var minVal = 0;\nvar maxVal = 360;\n\nseedRandom(index, true); // true = fixe dans le temps\nrandom(minVal, maxVal);"
+  },
+  {
+    "id": "stagger-index",
+    "title": "Stagger par index",
+    "tag": "temps",
+    "props": ["Opacité", "Position", "Tout"],
+    "desc": "Décale l'animation de chaque calque selon son index. Crée des cascades sans dupliquer les clés.",
+    "how": [
+      "Anime le <b>calque 1</b> (ou le calque source) avec les clés que tu veux répliquer en cascade.",
+      "Sur les <b>autres calques</b>, <b>Alt + clic</b> sur la même propriété et colle l'expression.",
+      "Chaque calque lit la valeur du calque 1 avec un décalage temporel de <code>delay * (index - 1)</code>.",
+      "Change <code>delay</code> pour resserrer ou espacer la cascade. Change <code>transform.opacity</code> si ta propriété est différente."
+    ],
+    "code": "var delay = 0.1; // secondes entre chaque calque\nvar offset = (index - 1) * delay;\nvar t = time - offset;\n\nthisComp.layer(1).transform.opacity.valueAtTime(t);\n// Remplace par la propriété source souhaitée"
+  },
+  {
+    "id": "grille-tempo-bpm",
+    "title": "Grille de tempo (BPM)",
+    "tag": "temps",
+    "props": ["Opacité", "Échelle", "Position"],
+    "desc": "Pulse au rythme d'un BPM donné. Calcule automatiquement la grille de beats depuis le framerate de la comp. Parfait pour caler des animations sur un tempo musical.",
+    "how": [
+      "Crée un calque solide ou forme — il sera ton <b>marqueur de beat visuel</b> (flash, strobe, impulsion).",
+      "<b>Alt + clic</b> sur <b>Opacité</b> (ou Échelle) du calque et colle l'expression.",
+      "Change <code>bpm</code> pour qu'il corresponde au tempo de ta musique. Le framerate est lu automatiquement depuis la comp.",
+      "Joue sur <code>pulseWidth</code> (0.0 à 1.0) pour contrôler la durée du flash — 0.1 = flash court, 0.5 = moitié du beat allumé.",
+      "Pour les <b>sous-divisions</b>, multiplie le BPM : <code>bpm * 2</code> pour les croches, <code>bpm * 4</code> pour les doubles."
+    ],
+    "code": "var bpm        = 120;   // ← ton BPM ici\nvar pulseWidth = 0.1;   // durée du flash (0.0 – 1.0 du beat)\nvar onVal      = 100;   // valeur haute (ex: 100% opacité)\nvar offVal     = 0;     // valeur basse  (ex: 0% opacité)\n\nvar fps      = thisComp.frameRate;\nvar secPerBeat = 60 / bpm;\nvar framesPerBeat = secPerBeat * fps;\n\n// position dans le beat courant (0 → 1)\nvar beatPos = (timeToFrames(time) % framesPerBeat) / framesPerBeat;\n\nbeatPos < pulseWidth ? onVal : offVal;"
+  },
+  {
+    "id": "decalage-horizontal",
+    "title": "Décalage horizontal",
+    "tag": "mouvement",
+    "props": ["Position"],
+    "desc": "Déplace le calque horizontalement à vitesse constante. Le décalage s'ajoute à la position existante — compatible avec des clés.",
+    "how": [
+      "<b>Alt + clic</b> sur la propriété <b>Position</b> du calque pour ouvrir l'éditeur d'expressions.",
+      "Colle l'expression. Ajuste <code>vitesse</code> en pixels par seconde — valeur positive = vers la droite, négative = vers la gauche.",
+      "Pour un défilement qui démarre à un instant précis, remplace <code>time</code> par <code>Math.max(0, time - startT)</code> avec <code>var startT = 1;</code>.",
+      "Combine avec <code>loopOut</code> ou des clés de position pour ajouter du décalage par-dessus une animation existante."
+    ],
+    "code": "var vitesse = 100; // px par seconde (négatif = gauche)\n\n[value[0] + time * vitesse, value[1]];"
+  },
+  {
+    "id": "decalage-vertical",
+    "title": "Décalage vertical",
+    "tag": "mouvement",
+    "props": ["Position"],
+    "desc": "Déplace le calque verticalement à vitesse constante. Le décalage s'ajoute à la position existante — compatible avec des clés.",
+    "how": [
+      "<b>Alt + clic</b> sur la propriété <b>Position</b> du calque pour ouvrir l'éditeur d'expressions.",
+      "Colle l'expression. Ajuste <code>vitesse</code> en pixels par seconde — valeur positive = vers le bas, négative = vers le haut.",
+      "Pour un générique qui monte, utilise une valeur <b>négative</b> — ex. <code>vitesse = -80</code>.",
+      "Associe à <code>loopOut(\"cycle\")</code> sur d'autres propriétés pour créer un défilé d'éléments en boucle."
+    ],
+    "code": "var vitesse = 100; // px par seconde (négatif = haut)\n\n[value[0], value[1] + time * vitesse];"
+  },
+  {
+    "id": "decalage-diagonal",
+    "title": "Décalage diagonal",
+    "tag": "mouvement",
+    "props": ["Position"],
+    "desc": "Déplace le calque en diagonal avec des vitesses indépendantes sur X et Y. Parfait pour des effets de parallaxe ou de dérive.",
+    "how": [
+      "<b>Alt + clic</b> sur la propriété <b>Position</b> du calque pour ouvrir l'éditeur d'expressions.",
+      "Ajuste <code>vitesseX</code> et <code>vitesseY</code> indépendamment — mets <code>0</code> sur un axe pour bloquer ce sens.",
+      "Pour un mouvement à <b>45°</b>, utilise la même valeur absolue sur les deux axes.",
+      "Duplique le calque et change les signes des vitesses (<code>-vitesseX</code>, <code>-vitesseY</code>) pour créer des déplacements symétriques."
+    ],
+    "code": "var vitesseX = 80;  // px/s sur l'axe horizontal\nvar vitesseY = 45;  // px/s sur l'axe vertical\n\n[value[0] + time * vitesseX, value[1] + time * vitesseY];"
+  },
+  {
+    "id": "wiggle-axe-x",
+    "title": "Wiggle axe X uniquement",
+    "tag": "wiggle",
+    "props": ["Position", "Échelle", "Point d'ancrage", "Tout 2D/3D"],
+    "desc": "Wiggle uniquement sur l'axe horizontal — les autres axes restent stables. Compatible 1D, 2D et 3D automatiquement.",
+    "how": [
+      "<b>Alt + clic</b> sur la propriété cible (ex. Position) pour ouvrir l'éditeur d'expressions.",
+      "Ajuste <code>freq</code> et <code>amp</code> pour contrôler la vitesse et l'intensité du tremblement horizontal.",
+      "Sur une <b>Position 2D</b>, seul X bouge — Y reste fixe. Sur <b>3D</b>, seul X bouge — Y et Z restent fixes.",
+      "Sur une propriété <b>1D</b> (Rotation, Opacité), le wiggle s'applique normalement à la valeur unique."
+    ],
+    "code": "var freq = 3;   // oscillations par seconde\nvar amp  = 50;  // amplitude en px\n\nvar w = wiggle(freq, amp);\n\nif (value instanceof Array) {\n  var r = [w[0]];\n  for (var i = 1; i < value.length; i++) r.push(value[i]);\n  r;\n} else {\n  w;\n}"
+  },
+  {
+    "id": "wiggle-axe-y",
+    "title": "Wiggle axe Y uniquement",
+    "tag": "wiggle",
+    "props": ["Position", "Échelle", "Point d'ancrage", "Tout 2D/3D"],
+    "desc": "Wiggle uniquement sur l'axe vertical — X et Z restent stables. Compatible 1D, 2D et 3D automatiquement.",
+    "how": [
+      "<b>Alt + clic</b> sur la propriété cible (ex. Position) pour ouvrir l'éditeur d'expressions.",
+      "Ajuste <code>freq</code> et <code>amp</code> — le tremblement n'agit que sur l'axe Y.",
+      "Combine avec le <b>Wiggle axe X</b> sur deux calques différents pour créer des oscillations croisées.",
+      "Sur une propriété <b>1D</b>, le wiggle s'applique normalement (pas d'axe Y distinct)."
+    ],
+    "code": "var freq = 3;   // oscillations par seconde\nvar amp  = 50;  // amplitude en px\n\nvar w = wiggle(freq, amp);\n\nif (value instanceof Array && value.length >= 2) {\n  var r = [value[0], w[1]];\n  if (value.length > 2) r.push(value[2]);\n  r;\n} else {\n  w;\n}"
+  },
+  {
+    "id": "wiggle-axes-independants",
+    "title": "Wiggle axes indépendants",
+    "tag": "wiggle",
+    "props": ["Position", "Échelle", "Point d'ancrage", "Tout 2D/3D"],
+    "desc": "Amplitude de wiggle différente par axe. Permet de secouer fort en X et doucement en Y (ou l'inverse). Compatible 1D, 2D, 3D.",
+    "how": [
+      "<b>Alt + clic</b> sur la propriété cible et colle l'expression.",
+      "Ajuste <code>ampX</code>, <code>ampY</code>, <code>ampZ</code> indépendamment — mets <code>0</code> pour bloquer un axe.",
+      "La <code>freq</code> est partagée entre les axes. Pour des fréquences différentes par axe, combine les expressions <b>Wiggle axe X</b> et <b>Wiggle axe Y</b>.",
+      "Sur une propriété <b>1D</b>, seul <code>ampX</code> est utilisé."
+    ],
+    "code": "var freq = 3;     // fréquence commune\nvar ampX = 50;    // amplitude axe X\nvar ampY = 10;    // amplitude axe Y\nvar ampZ = 25;    // amplitude axe Z (si 3D)\n\nvar w = wiggle(freq, 1);\n\nif (value instanceof Array) {\n  var amps = [ampX, ampY, ampZ];\n  var r = [];\n  for (var i = 0; i < value.length; i++) {\n    r.push(value[i] + (w[i] - value[i]) * amps[i]);\n  }\n  r;\n} else {\n  value + (w - value) * ampX;\n}"
+  },
+  {
+    "id": "wiggle-chaos-fractal",
+    "title": "Wiggle chaos fractal",
+    "tag": "wiggle",
+    "props": ["Position", "Rotation", "Échelle", "Tout"],
+    "desc": "Bruit fractal multi-octaves inspiré de la théorie du chaos. Superpose plusieurs couches de wiggle à des fréquences croissantes pour un mouvement organique et imprévisible. Compatible 1D, 2D, 3D.",
+    "how": [
+      "<b>Alt + clic</b> sur la propriété cible et colle l'expression — aucune clé nécessaire.",
+      "<code>octaves</code> contrôle la complexité : <b>2</b> = mouvement doux, <b>4-6</b> = très chaotique.",
+      "<code>persistence</code> contrôle l'atténuation entre couches : <b>0.3</b> = lisse, <b>0.7</b> = brut et nerveux.",
+      "Chaque couche double la fréquence et réduit l'amplitude — comme le bruit de Perlin. Le <code>seedRandom</code> garantit que chaque couche est indépendante."
+    ],
+    "code": "var baseFreq    = 2;    // fréquence de base\nvar baseAmp     = 40;   // amplitude de base (px/deg)\nvar octaves     = 4;    // couches de bruit (2–6)\nvar persistence = 0.5;  // atténuation par couche (0.3–0.7)\n\nvar dim = (value instanceof Array) ? value.length : 0;\nvar sum;\nif (dim) {\n  sum = [];\n  for (var k = 0; k < dim; k++) sum.push(0);\n} else {\n  sum = 0;\n}\n\nfor (var i = 0; i < octaves; i++) {\n  var f = baseFreq * Math.pow(2, i);\n  var a = baseAmp  * Math.pow(persistence, i);\n  seedRandom(index * 1000 + i * 137, false);\n  var w = wiggle(f, a);\n  if (dim) {\n    for (var j = 0; j < dim; j++) sum[j] += w[j] - value[j];\n  } else {\n    sum += w - value;\n  }\n}\n\nif (dim === 2)     [value[0] + sum[0], value[1] + sum[1]];\nelse if (dim === 3) [value[0] + sum[0], value[1] + sum[1], value[2] + sum[2]];\nelse                value + sum;"
+  },
+  {
+    "id": "wiggle-spin-on-spin",
+    "title": "Wiggle spin-on-spin (chaos)",
+    "tag": "wiggle",
+    "props": ["Position", "Rotation", "Échelle", "Tout"],
+    "desc": "L'amplitude du wiggle principal est modulée par un second wiggle lent — un spin accroché à un spin. Crée des rafales chaotiques entrecoupées de calme, comme un système dynamique instable. Compatible 1D, 2D, 3D.",
+    "how": [
+      "<b>Alt + clic</b> sur la propriété cible et colle l'expression — aucune clé nécessaire.",
+      "<code>spinFreq</code> contrôle la vitesse de la modulation — valeur basse (0.2–0.5) pour des cycles lents de chaos/calme.",
+      "<code>spinDepth</code> contrôle l'intensité du chaos : <b>0</b> = wiggle normal, <b>1</b> = passages de silence total à double amplitude.",
+      "Le mouvement alterne entre des <b>rafales d'agitation</b> et des <b>moments de calme</b> — impossible avec un wiggle classique."
+    ],
+    "code": "var freq      = 3;     // fréquence du mouvement\nvar amp       = 50;    // amplitude max (px/deg)\nvar spinFreq  = 0.4;   // vitesse du spin de modulation\nvar spinDepth = 0.8;   // profondeur (0 = stable, 1 = extrême)\n\n// Spin 1 : onde lente qui module l'amplitude\nseedRandom(index * 100 + 7, false);\nvar mod = wiggle(spinFreq, 1);\n\n// Spin 2 : mouvement principal\nseedRandom(index * 100 + 42, false);\nvar w = wiggle(freq, amp);\n\nvar dim = (value instanceof Array) ? value.length : 0;\n\nif (dim) {\n  var r = [];\n  for (var i = 0; i < dim; i++) {\n    var modFactor = 1 + (mod[i] - value[i]) * spinDepth;\n    r.push(value[i] + (w[i] - value[i]) * Math.max(0, modFactor));\n  }\n  r;\n} else {\n  var modFactor = 1 + (mod - value) * spinDepth;\n  value + (w - value) * Math.max(0, modFactor);\n}"
+  }
+]

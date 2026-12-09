@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AE Expressions</title>
+<title>AE Utils</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%238b6cf7'/><text x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='700' font-size='13' fill='white'>AE</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -133,11 +134,32 @@ input[type="search"]::placeholder { color: var(--dim); }
 .panel-fav.on { border-color: #4a3a10; background: #1e1800; }
 .panel-fav.on svg { stroke: #f4c430; fill: #f4c430; }
 .t-boucle     { background: #221550; color: #b89dff; }
-.t-timing     { background: #122010; color: #4ade80; }
-.t-valeur     { background: #241708; color: #fb923c; }
-.t-physique   { background: #0a1a26; color: #38bdf8; }
-.t-texte      { background: #220a14; color: #f472b6; }
+.t-wiggle     { background: #241708; color: #fb923c; }
+.t-mouvement  { background: #0a1a26; color: #38bdf8; }
+.t-temps      { background: #122010; color: #4ade80; }
 .t-utilitaire { background: #1a1a1a; color: #71717a; }
+
+/* ─── SECTION TAB BAR ─── */
+.section-tabs {
+  display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto;
+  scrollbar-width: none;
+}
+.section-tabs::-webkit-scrollbar { display: none; }
+.section-tab {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  padding: 6px 14px; border-radius: 6px;
+  border: 1px solid transparent; background: transparent; color: var(--dim);
+  cursor: pointer; transition: all .15s; display: flex; align-items: center; gap: 6px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.section-tab svg { width: 13px; height: 13px; stroke: currentColor; fill: none; flex-shrink: 0; }
+.section-tab:hover { color: var(--sub); background: var(--s2); }
+.section-tab.on { color: var(--acc-l); background: var(--s2); border-color: var(--border); }
+.section-tab .tab-count {
+  font-size: 9px; background: var(--s3); color: var(--dim); padding: 1px 5px;
+  border-radius: 3px; font-weight: 400;
+}
+.section-tab.on .tab-count { background: #2d2550; color: var(--acc-l); }
 
 .tile-desc {
   font-size: 12px; color: var(--sub); line-height: 1.55;
@@ -247,6 +269,73 @@ pre .nb { color: #fb923c; }
   font-family: var(--mono); font-size: 10px; background: #2d2550;
   padding: 1px 5px; border-radius: 3px; color: var(--acc-l);
 }
+
+/* ─── NAV ─── */
+.nav { display: flex; gap: 2px; }
+.nav-btn {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  padding: 6px 14px; border-radius: 6px;
+  border: 1px solid transparent; background: transparent; color: var(--dim);
+  cursor: pointer; transition: all .15s; display: flex; align-items: center; gap: 6px;
+  white-space: nowrap;
+}
+.nav-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; flex-shrink: 0; }
+.nav-btn:hover { color: var(--sub); background: var(--s2); }
+.nav-btn.active { color: var(--acc-l); background: var(--s2); border-color: var(--border); }
+
+/* ─── PAGES ─── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ─── DOWNLOAD PAGE ─── */
+.dl-page { padding: 2.5rem 2rem; max-width: 720px; }
+.dl-hero { margin-bottom: 2rem; }
+.dl-hero h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 6px; }
+.dl-hero p { font-size: 13px; color: var(--sub); line-height: 1.6; }
+.dl-card {
+  background: var(--s1); border: 1px solid var(--border); border-radius: 10px;
+  padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;
+}
+.dl-card-head { display: flex; align-items: center; gap: 12px; }
+.dl-icon {
+  width: 40px; height: 40px; background: var(--accent); border-radius: 9px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.dl-icon svg { width: 20px; height: 20px; stroke: #fff; fill: none; }
+.dl-card-title { font-size: 15px; font-weight: 600; }
+.dl-card-sub { font-size: 11px; color: var(--dim); font-family: var(--mono); margin-top: 2px; }
+.dl-card-desc { font-size: 13px; color: var(--sub); line-height: 1.6; }
+.dl-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 12px; font-weight: 500;
+  padding: 10px 20px; border-radius: 8px; border: none;
+  background: var(--accent); color: #fff; cursor: pointer;
+  transition: background .15s; text-decoration: none;
+}
+.dl-btn:hover { background: #7a5ce6; }
+.dl-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
+.dl-btn.disabled { opacity: 0.4; pointer-events: none; }
+.dl-steps { margin-top: 1.5rem; }
+.dl-steps h3 { font-size: 12px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
+.dl-steps ol { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 8px; }
+.dl-steps li {
+  counter-increment: st; display: flex; gap: 10px; align-items: flex-start;
+  font-size: 12px; color: var(--sub); line-height: 1.55;
+}
+.dl-steps li::before {
+  content: counter(st); font-family: var(--mono); font-size: 9px; font-weight: 500;
+  color: var(--accent); background: #221550; border-radius: 3px;
+  width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.dl-steps code {
+  font-family: var(--mono); font-size: 10px; background: var(--s2);
+  border: 1px solid var(--border); padding: 1px 5px; border-radius: 3px; color: var(--acc-l);
+}
+.dl-version {
+  margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);
+  font-family: var(--mono); font-size: 10px; color: var(--dim);
+}
 </style>
 </head>
 <body>
@@ -254,19 +343,31 @@ pre .nb { color: #fb923c; }
 <header>
   <div class="logo-mark">AE</div>
   <div>
-    <div class="logo-name">Expressions</div>
-    <div class="logo-sub">after effects · library</div>
+    <div class="logo-name">AE Utils</div>
+    <div class="logo-sub">after effects · toolkit</div>
   </div>
+  <nav class="nav" id="main-nav">
+    <button class="nav-btn active" data-page="expressions" onclick="navigate('expressions')">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+      Expressions
+    </button>
+    <button class="nav-btn" data-page="plugin" onclick="navigate('plugin')">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Plugin
+    </button>
+  </nav>
   <div class="h-count" id="counter"><b>0</b> expressions</div>
 </header>
 
+<!-- ═══ PAGE: EXPRESSIONS ═══ -->
+<div class="page active" id="page-expressions">
 <div class="toolbar">
   <div class="sw">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
     <input type="search" id="search" placeholder="Rechercher..." autocomplete="off">
   </div>
   <button class="fb fav-f" id="fav-filter" onclick="toggleFavFilter()">★ Favoris</button>
-  <div class="filters" id="filters"></div>
+  <div class="section-tabs" id="section-tabs"></div>
 </div>
 
 <div class="gwrap"><div class="tgrid" id="grid"></div></div>
@@ -316,265 +417,65 @@ pre .nb { color: #fb923c; }
     </div>
   </div>
 </div>
+</div><!-- /page-expressions -->
+
+<!-- ═══ PAGE: PLUGIN ═══ -->
+<div class="page" id="page-plugin">
+  <div class="dl-page">
+    <div class="dl-hero">
+      <h2>Plugin After Effects</h2>
+      <p>Script panel AE qui te donne accès à toutes les expressions de la bibliothèque directement depuis l'interface d'After Effects. Recherche, copie et applique en un clic.</p>
+    </div>
+    <div class="dl-card">
+      <div class="dl-card-head">
+        <div class="dl-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+        </div>
+        <div>
+          <div class="dl-card-title">AE Expressions Panel</div>
+          <div class="dl-card-sub">ScriptUI · .jsx</div>
+        </div>
+      </div>
+      <div class="dl-card-desc">
+        Panneau dockable pour After Effects (CC 2020+). Toutes les expressions de la bibliothèque accessible via un panneau intégré, avec recherche, filtres par catégorie et application directe sur la propriété sélectionnée.
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="dl-btn" href="AE_Expressions_Panel.jsx" download="AE_Expressions_Panel.jsx">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Télécharger le script (.jsx)
+        </a>
+        <a class="dl-btn" href="expressions.json" download="expressions.json" style="background:var(--s3);border:1px solid var(--border);">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Télécharger les expressions (.json)
+        </a>
+      </div>
+      <div class="dl-steps">
+        <h3>Installation</h3>
+        <ol>
+          <li>Télécharge les <b>deux fichiers</b> ci-dessus (<code>.jsx</code> + <code>.json</code>).</li>
+          <li>Copie-les dans le dossier <code>Scripts/ScriptUI Panels</code> d'After Effects.</li>
+          <li>Relance AE, puis va dans <code>Window → AE Expressions Panel</code>.</li>
+          <li>Le panneau est dockable — positionne-le où tu veux dans ton workspace.</li>
+        </ol>
+      </div>
+      <div class="dl-version">Version 1.0 · 22 expressions</div>
+    </div>
+  </div>
+</div><!-- /page-plugin -->
 
 <script>
 /* ═══════════════════════════════════════════════════
-   EXPRESSIONS — ajoute les tiennes ici !
-   ═══════════════════════════════════════════════════ */
-const EXPRESSIONS = [
-  {
-    title: "Vine loop",
-    tag: "boucle",
-    props: ["Position", "Rotation", "Opacité", "Échelle", "Tout"],
-    desc: "Joue les clés A→B puis rebobine B→A en boucle infinie. Lit automatiquement toutes les clés de la propriété.",
-    how: [
-      "Dans la timeline, <b>pose au moins 2 clés</b> sur la propriété que tu veux boucler (ex. Position).",
-      "<b>Alt + clic</b> sur le chronomètre de la propriété pour ouvrir l'éditeur d'expressions.",
-      "<b>Colle l'expression</b> et clique ailleurs. La boucle démarre automatiquement dès la lecture.",
-      "Pour ajuster la vitesse du rebobinage, tu peux multiplier <code>dur</code> par un facteur dans la phase retour."
-    ],
-    code: `(function(){
-  var k = thisProperty.numKeys;
-  if (k < 2) return value;
-
-  var t0 = thisProperty.key(1).time;
-  var t1 = thisProperty.key(k).time;
-  var dur = t1 - t0;
-  var cycle = dur * 2;
-
-  var t = (time - t0) % cycle;
-  if (t < 0) t += cycle;
-
-  var playTime;
-  if (t <= dur) {
-    playTime = t0 + t;
-  } else {
-    playTime = t1 - (t - dur);
-  }
-
-  return thisProperty.valueAtTime(playTime);
-})();`
-  },
-  {
-    title: "Loop out (cycle)",
-    tag: "boucle",
-    props: ["Position", "Rotation", "Opacité", "Échelle", "Tout"],
-    desc: "Boucle classique après la dernière clé. La séquence repart depuis le début indéfiniment.",
-    how: [
-      "Pose tes clés normalement sur la propriété.",
-      "<b>Alt + clic</b> sur le chronomètre de la propriété pour ouvrir l'éditeur d'expressions.",
-      "Colle <code>loopOut(\"cycle\")</code>. La séquence boucle à partir de la dernière clé.",
-      "Fonctionne sur n'importe quelle propriété animée : position, rotation, opacité, etc."
-    ],
-    code: `loopOut("cycle");`
-  },
-  {
-    title: "Loop ping-pong",
-    tag: "boucle",
-    props: ["Position", "Rotation", "Opacité", "Échelle", "Tout"],
-    desc: "Boucle aller-retour native AE. Alternative légère au Vine loop, sans code custom.",
-    how: [
-      "Pose tes clés sur la propriété (début et fin du mouvement).",
-      "<b>Alt + clic</b> sur le chronomètre pour ouvrir l'éditeur d'expressions.",
-      "Colle <code>loopOut(\"pingpong\")</code>. AE joue les clés en aller-retour automatiquement.",
-      "Différence avec le Vine loop : ici le retour suit exactement la même courbe d'animation (easing inclus)."
-    ],
-    code: `loopOut("pingpong");`
-  },
-  {
-    title: "Loop in + out",
-    tag: "boucle",
-    props: ["Position", "Rotation", "Opacité", "Tout"],
-    desc: "Boucle dans les deux directions — avant la première clé ET après la dernière.",
-    how: [
-      "Pose tes clés sur la propriété.",
-      "<b>Alt + clic</b> sur le chronomètre pour ouvrir l'éditeur d'expressions.",
-      "Colle les deux lignes. <code>loopIn</code> gère le début du calque, <code>loopOut</code> gère la fin.",
-      "Utile si ton calque démarre au milieu de la comp et que tu veux que la boucle soit active dès le départ."
-    ],
-    code: `loopIn("cycle");
-loopOut("cycle");`
-  },
-  {
-    title: "Wiggle",
-    tag: "valeur",
-    props: ["Position", "Rotation", "Opacité"],
-    desc: "Tremblement aléatoire continu. Contrôle la fréquence (oscillations/sec) et l'amplitude en px ou degrés.",
-    how: [
-      "<b>Pas besoin de clés</b> — le wiggle fonctionne sans animation préalable.",
-      "<b>Alt + clic</b> sur le chronomètre de la propriété (ex. Position) pour ouvrir l'éditeur.",
-      "Colle l'expression. Ajuste <code>freq</code> (vitesse) et <code>amp</code> (intensité) selon ton besoin.",
-      "Sur une propriété <b>2D comme Position</b>, le wiggle agite les deux axes. Sur Rotation, il oscille en degrés."
-    ],
-    code: `var freq = 2;   // oscillations par seconde
-var amp  = 20;  // amplitude en px ou degrés
-wiggle(freq, amp);`
-  },
-  {
-    title: "Wiggle seed fixe",
-    tag: "valeur",
-    props: ["Position", "Rotation"],
-    desc: "Wiggle reproductible avec un seed unique par calque. Chaque instance a un mouvement différent mais stable.",
-    how: [
-      "<b>Duplique ton calque</b> plusieurs fois — chaque copie aura automatiquement un <code>index</code> différent.",
-      "<b>Alt + clic</b> sur le chronomètre et colle l'expression sur chaque calque (ou via un calque master).",
-      "Le <code>seedRandom(index, true)</code> garantit que chaque calque a un mouvement unique mais <b>toujours identique</b> à chaque render.",
-      "Remplace <code>index</code> par un nombre fixe si tu veux forcer un mouvement spécifique sur un calque."
-    ],
-    code: `var freq = 2;
-var amp  = 15;
-var seed = index; // unique par calque
-seedRandom(seed, true);
-wiggle(freq, amp);`
-  },
-  {
-    title: "Oscillation sinusoïdale",
-    tag: "valeur",
-    props: ["Position", "Rotation", "Opacité"],
-    desc: "Mouvement fluide et régulier basé sur un sinus. Contrôle précis de la vitesse, l'amplitude et la phase.",
-    how: [
-      "<b>Pas besoin de clés.</b> Le sinus génère la valeur en continu à partir du temps.",
-      "<b>Alt + clic</b> sur la propriété cible et colle l'expression.",
-      "Pour <b>Position 2D</b>, remplace la dernière ligne par <code>[value[0], value[1] + val]</code>.",
-      "Pour décaler plusieurs calques, change <code>phase</code> sur chacun — ex. <code>index * Math.PI / 2</code>."
-    ],
-    code: `var freq  = 1;   // cycles par seconde
-var amp   = 50;  // amplitude
-var phase = 0;   // décalage en radians
-
-var val = Math.sin(time * freq * Math.PI * 2 + phase) * amp;
-
-// Position 2D : [value[0], value[1] + val]
-// Rotation    : value + val
-value + val;`
-  },
-  {
-    title: "Inertie / élastique",
-    tag: "physique",
-    props: ["Position", "Échelle", "Rotation"],
-    desc: "Rebond élastique après le dernier mouvement. Simule une inertie physique réaliste sur toute propriété animée.",
-    how: [
-      "<b>Anime ta propriété normalement</b> avec des clés (ex. un calque qui se déplace de A à B).",
-      "<b>Alt + clic</b> sur le chronomètre et colle l'expression — elle s'applique par-dessus tes clés.",
-      "Ajuste <code>amp</code> (intensité du rebond), <code>freq</code> (vitesse d'oscillation) et <code>decay</code> (rapidité d'amortissement).",
-      "Si le rebond est trop fort, <b>diminue</b> <code>amp</code>. Trop rapide ? <b>Diminue</b> <code>freq</code>. Trop long ? <b>Augmente</b> <code>decay</code>."
-    ],
-    code: `var amp   = 0.06;  // amplitude du rebond
-var freq  = 2.5;   // fréquence
-var decay = 4.0;   // amortissement
-
-var n = 0;
-if (numKeys > 1) {
-  n = nearestKey(time).index;
-  if (key(n).time > time) n--;
-}
-if (n === 0) { value; }
-else {
-  var t = time - key(n).time;
-  var v = velocityAtTime(key(n).time - thisComp.frameDuration / 10);
-  var val = value + v * amp * Math.sin(freq * t * Math.PI * 2) / Math.exp(decay * t);
-  val;
-}`
-  },
-  {
-    title: "Compteur animé",
-    tag: "texte",
-    props: ["Source Text"],
-    desc: "Affiche un nombre qui monte entre deux clés. Pose des clés sur Source Text, le compteur s'anime automatiquement.",
-    how: [
-      "Crée un calque texte. Dans la timeline, <b>expose la propriété Source Text</b> (touche U après avoir sélectionné le calque).",
-      "Pose <b>2 clés</b> sur Source Text (peu importe la valeur écrite, elles servent juste de marqueurs de temps).",
-      "<b>Alt + clic</b> sur Source Text pour ouvrir l'éditeur et colle l'expression.",
-      "Change <code>startVal</code> et <code>endVal</code> pour définir les bornes du compteur. <code>decimals</code> contrôle les décimales affichées."
-    ],
-    code: `var startVal = 0;
-var endVal   = 100;
-var decimals = 0;   // chiffres après la virgule
-
-var t0 = thisProperty.key(1).time;
-var t1 = thisProperty.key(thisProperty.numKeys).time;
-var p  = Math.max(0, Math.min(1, (time - t0) / (t1 - t0)));
-
-var current = startVal + (endVal - startVal) * p;
-current.toFixed(decimals);`
-  },
-  {
-    title: "Lien vers un autre calque",
-    tag: "valeur",
-    props: ["Position", "Rotation", "Opacité", "Tout"],
-    desc: "Récupère la valeur d'une propriété d'un autre calque. Liaison directe sans parenting.",
-    how: [
-      "Note exactement le <b>nom du calque source</b> tel qu'il apparaît dans la timeline.",
-      "<b>Alt + clic</b> sur la propriété du calque cible et colle l'expression.",
-      "Remplace <code>\"NOM_DU_CALQUE\"</code> par le nom exact, et <code>transform.position</code> par la propriété voulue.",
-      "Exemples de propriétés : <code>transform.rotation</code>, <code>transform.opacity</code>, <code>transform.scale</code>."
-    ],
-    code: `var src = thisComp.layer("NOM_DU_CALQUE");
-src.transform.position; // remplace par la propriété voulue`
-  },
-  {
-    title: "Temps courant",
-    tag: "timing",
-    props: ["Tout"],
-    desc: "Retourne le temps en secondes, en frames ou formaté mm:ss. Utile pour piloter des animations procédurales.",
-    how: [
-      "<b>Alt + clic</b> sur n'importe quelle propriété numérique ou Source Text.",
-      "Utilise <code>time</code> seul pour des calculs en secondes — c'est la variable de temps globale d'AE.",
-      "Pour un <b>affichage visuel</b> du timecode, colle le bloc formaté mm:ss sur un calque texte.",
-      "Combine avec d'autres expressions : par exemple <code>Math.sin(time)</code> oscille naturellement à 1 cycle/seconde."
-    ],
-    code: `// Temps en secondes
-time;
-
-// Temps en frames
-timeToFrames(time);
-
-// Formaté mm:ss
-var s = Math.floor(time);
-var m = Math.floor(s / 60);
-m + ":" + ("0" + (s % 60)).slice(-2);`
-  },
-  {
-    title: "Random fixe par calque",
-    tag: "utilitaire",
-    props: ["Position", "Rotation", "Opacité", "Tout"],
-    desc: "Valeur aléatoire unique par calque, fixe dans le temps. Idéal pour décaler des instances sans animer.",
-    how: [
-      "<b>Duplique ton calque</b> autant de fois que nécessaire — chaque copie a un <code>index</code> automatique.",
-      "<b>Alt + clic</b> sur la propriété cible (ex. Rotation) sur <b>tous les calques</b> et colle l'expression.",
-      "Chaque calque reçoit une valeur différente entre <code>minVal</code> et <code>maxVal</code>, stable au rendu.",
-      "Le <code>true</code> dans <code>seedRandom(index, true)</code> est crucial — sans lui, la valeur change à chaque frame."
-    ],
-    code: `var minVal = 0;
-var maxVal = 360;
-
-seedRandom(index, true); // true = fixe dans le temps
-random(minVal, maxVal);`
-  },
-  {
-    title: "Stagger par index",
-    tag: "timing",
-    props: ["Opacité", "Position", "Tout"],
-    desc: "Décale l'animation de chaque calque selon son index. Crée des cascades sans dupliquer les clés.",
-    how: [
-      "Anime le <b>calque 1</b> (ou le calque source) avec les clés que tu veux répliquer en cascade.",
-      "Sur les <b>autres calques</b>, <b>Alt + clic</b> sur la même propriété et colle l'expression.",
-      "Chaque calque lit la valeur du calque 1 avec un décalage temporel de <code>delay * (index - 1)</code>.",
-      "Change <code>delay</code> pour resserrer ou espacer la cascade. Change <code>transform.opacity</code> si ta propriété est différente."
-    ],
-    code: `var delay = 0.1; // secondes entre chaque calque
-var offset = (index - 1) * delay;
-var t = time - offset;
-
-thisComp.layer(1).transform.opacity.valueAtTime(t);
-// Remplace par la propriété source souhaitée`
-  },
-];
-
-/* ═══════════════════════════════════════════════════
    MOTEUR
    ═══════════════════════════════════════════════════ */
-const TAGS = { boucle:"Boucle", timing:"Timing", valeur:"Valeur", physique:"Physique", texte:"Texte", utilitaire:"Utilitaire" };
+let EXPRESSIONS = [];
+const TAGS = { boucle:"Boucles", wiggle:"Wiggle", mouvement:"Mouvement", temps:"Temps", utilitaire:"Utilitaires" };
+const TAG_ICONS = {
+  boucle: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" fill="none"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
+  wiggle: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" fill="none"><path d="M2 12c1.5-3 3-5 4.5 0s3 3 4.5 0 3-5 4.5 0 3 3 4.5 0"/></svg>',
+  mouvement: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" fill="none"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>',
+  temps: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  utilitaire: '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" fill="none"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
+};
 let activeTag = null, searchVal = "", activeExpr = null, favOnly = false;
 
 const $  = id => document.getElementById(id);
@@ -734,16 +635,64 @@ function copyNow() {
 document.addEventListener("keydown", e => { if (e.key === "Escape") close_(); });
 $("search").addEventListener("input", e => { searchVal = e.target.value; render(); });
 
-const tags = [...new Set(EXPRESSIONS.map(e=>e.tag))];
-$("filters").innerHTML = tags.map(t=>`<button class="fb" data-tag="${t}" onclick="ftag('${t}')">${TAGS[t]||t}</button>`).join('');
-
 function ftag(t) {
   activeTag = activeTag===t ? null : t;
-  document.querySelectorAll(".fb:not(.fav-f)").forEach(b=>b.classList.toggle("on",b.dataset.tag===activeTag));
+  document.querySelectorAll(".section-tab").forEach(b => b.classList.toggle("on", b.dataset.tag === activeTag));
+  // "Tout" tab is on when no filter is active
+  var allBtn = document.querySelector('.section-tab[data-tag=""]');
+  if (allBtn) allBtn.classList.toggle("on", !activeTag);
   render();
 }
 
-render();
+function buildSectionTabs() {
+  // ordered categories
+  var order = ['boucle','wiggle','mouvement','temps','utilitaire'];
+  var counts = {};
+  EXPRESSIONS.forEach(function(e) { counts[e.tag] = (counts[e.tag]||0) + 1; });
+  var html = '<button class="section-tab on" data-tag="" onclick="ftag(null)">' +
+    '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>' +
+    'Tout <span class="tab-count">' + EXPRESSIONS.length + '</span></button>';
+  order.forEach(function(t) {
+    if (!counts[t]) return;
+    html += '<button class="section-tab" data-tag="' + t + '" onclick="ftag(\'' + t + '\')">' +
+      (TAG_ICONS[t]||'') + (TAGS[t]||t) + ' <span class="tab-count">' + counts[t] + '</span></button>';
+  });
+  $("section-tabs").innerHTML = html;
+}
+
+/* ═══════════════════════════════════════════════════
+   ROUTER
+   ═══════════════════════════════════════════════════ */
+function navigate(page) {
+  window.location.hash = page;
+}
+
+function applyRoute() {
+  const hash = window.location.hash.replace('#','') || 'expressions';
+  // pages
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + hash));
+  // nav buttons
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === hash));
+  // counter visibility
+  $("counter").style.display = hash === 'expressions' ? '' : 'none';
+}
+
+window.addEventListener('hashchange', applyRoute);
+applyRoute();
+
+/* ═══════════════════════════════════════════════════
+   INIT — charge les expressions depuis le JSON
+   ═══════════════════════════════════════════════════ */
+fetch('expressions.json')
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data => {
+    EXPRESSIONS = data;
+    buildSectionTabs();
+    render();
+  })
+  .catch(err => {
+    $("grid").innerHTML = `<div class="empty">Erreur de chargement des expressions (${err.message}).</div>`;
+  });
 </script>
 </body>
 </html>
