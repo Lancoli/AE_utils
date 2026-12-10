@@ -6,7 +6,11 @@ After Effects expressions, ready to paste: a web page to browse them and a Scrip
   `/AE_utils/`.
 - `AE_Expressions_Panel.jsx` + `expressions.json`: the panel. Copy both into `[AE]/Scripts/ScriptUI Panels/`, restart
   AE, then Window → AE Expressions Panel.
-- `expressions.json`: the single list both read. One entry = `{ id, title, tag, props, desc, how, code }`.
+- `expressions.json`: the single list both read. One entry = `{ id, title, tag, props (array), desc, how (array of
+  steps), code }`. Known tags: `boucle`, `wiggle`, `mouvement`, `temps`, `utilitaire`.
+- The page has two views switched by the URL hash: `#expressions` (default) and `#plugin` (the panel's download page).
+- `hal.json` (accent colour for HAL), `jalons.json` (milestones), `tests/` (`expressions.test.mjs`, `files.test.mjs`).
+- No build, no dependency, no port of its own: a static page, local only (not deployed).
 
 ## Add an expression
 
