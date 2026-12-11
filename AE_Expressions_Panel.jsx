@@ -39,10 +39,9 @@
   // ─── data ───
   var TAGS = {
     boucle:     "Boucle",
-    timing:     "Timing",
-    valeur:     "Valeur",
-    physique:   "Physique",
-    texte:      "Texte",
+    wiggle:     "Wiggle",
+    mouvement:  "Mouvement",
+    temps:      "Temps",
     utilitaire: "Utilitaire"
   };
 
