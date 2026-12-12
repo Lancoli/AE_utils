@@ -9,7 +9,7 @@ After Effects expressions, ready to paste: a web page to browse them and a Scrip
 - `expressions.json`: the single list both read. One entry = `{ id, title, tag, props (array), desc, how (array of
   steps), code }`. Known tags: `boucle`, `wiggle`, `mouvement`, `temps`, `utilitaire`.
 - The page has two views switched by the URL hash: `#expressions` (default) and `#plugin` (the panel's download page).
-- `hal.json` (accent colour for HAL), `jalons.json` (milestones), `tests/` (`expressions.test.mjs`, `files.test.mjs`).
+- `hal.json` (accent colour for HAL), `jalons.json` (milestones), `tests/` (`expressions`, `files`, `coherence`, `page-logic` `.test.mjs`).
 - No build, no dependency, no port of its own: a static page, local only (not deployed).
 
 ## Add an expression
