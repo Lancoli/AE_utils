@@ -34,3 +34,13 @@ test('panel is ExtendScript ES3 (no let, const, arrow, template literal)', () =>
 test('package.json and jalons.json are valid JSON', () => {
   for (const f of ['package.json', 'jalons.json', 'hal.json']) assert.doesNotThrow(() => JSON.parse(read(f)), f);
 });
+
+test('panel only reads fields that exist in expressions.json, and the list evals as the panel does', () => {
+  const raw = read('expressions.json');
+  const list = (0, eval)('(' + raw + ')'); // the panel uses eval("(" + raw + ")")
+  assert.ok(Array.isArray(list) && list.length > 0);
+  const fields = new Set(list.flatMap((e) => Object.keys(e)));
+  const used = [...read('AE_Expressions_Panel.jsx').matchAll(/\b(?:e|ex|expr|item)\.(id|title|tag|desc|code|how|props|[a-z]+)\b/g)]
+    .map((m) => m[1]).filter((f) => !['length', 'push', 'toLowerCase', 'indexOf', 'text', 'value', 'enabled', 'visible', 'message', 'fsName', 'exists', 'parent'].includes(f));
+  for (const f of used) assert.ok(fields.has(f) || ['onClick', 'onChanging', 'onChange'].includes(f), `panel reads unknown field: ${f}`);
+});
